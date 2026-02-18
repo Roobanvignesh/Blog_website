@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="blog-container">
+    <article class="article">
+        <header class="article-header">
+            <span class="article-category">{{ single_blog.category }}</span>
+            <h1 class="article-title">{{ single_blog.title }}</h1>
+            <div class="article-meta">
+                <span class="author">By {{ single_blog.author }}</span>
+                <span>•</span>
+                <span>{{ single_blog.created_at }}</span>
+                <span>•</span>
+                <span>{{ comment_count }} comments</span>
+            </div>
+        </header>
+
+        <div class="article-image">
+            <img src="{% if single_blog.featured_image %}{{ single_blog.featured_image.url }}{% else %}https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80{% endif %}"
+                alt="{{ single_blog.title }}">
+        </div>
+
+        <div class="article-body">
+            <div class="lead">{{ single_blog.short_description }}</div>
+            <div class="content">{{ single_blog.blog_body }}</div>
+        </div>
+    </article>
+
+    <!-- Comments -->
+    <section class="comments">
+        <h3 class="comments-heading">Comments ({{ comment_count }})</h3>
+
+        <div class="comments-list">
+            {% if comments %}
+            {% for comment in comments %}
+            <div class="comment-item">
+                <div class="comment-author">{{ comment.user }}</div>
+                <div class="comment-time">{{ comment.created_at|timesince }} ago</div>
+                <div class="comment-text">{{ comment }}</div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p class="no-comments">No comments yet. Be the first!</p>
+            {% endif %}
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="comment-form-box">
+            <h4>Leave a comment</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <textarea name="comment" class="comment-input" placeholder="Share your thoughts..." required></textarea>
+                <button type="submit" class="btn btn-primary">Post Comment</button>
+            </form>
+        </div>
+        {% else %}
+        <div class="login-box">
+            <p>Please <a href="{% url 'login' %}">login</a> to leave a comment</p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+
+<aside class="article-sidebar">
+    <div class="sidebar-box">
+        <h4 class="sidebar-title">Categories</h4>
+        <div class="category-list">
+            {% for cat in categories %}
+            <a href="{% url 'posts_by_category' cat.id %}" class="category-link">
+                {{ cat.category_name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if social_links %}
+    <div class="sidebar-box">
+        <h4 class="sidebar-title">Follow Us</h4>
+        <div class="social-list">
+            {% for social in social_links %}
+            <a href="{{ social.link }}" target="_blank" class="social-item">
+                {{ social.platform }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</aside>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+/* Dashboard Premium Styles */
+
+:root {
+    --dash-bg: #f3f4f6;
+    --dash-sidebar-bg: #ffffff;
+    --dash-card-bg: #ffffff;
+    --dash-primary: #4f46e5;
+    --dash-primary-hover: #4338ca;
+    --dash-text: #111827;
+    --dash-text-muted: #6b7280;
+    --dash-border: #e5e7eb;
+}
+
+body {
+    background-color: var(--dash-bg);
+}
+
+/* Sidebar Styling */
+.dashboard-sidebar {
+    background: var(--dash-sidebar-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    height: calc(100vh - 100px);
+    position: sticky;
+    top: 90px;
+}
+
+.dashboard-sidebar .nav-link {
+    color: var(--dash-text-muted) !important;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-sidebar .nav-link:hover, 
+.dashboard-sidebar .nav-link.active {
+    background-color: var(--dash-primary);
+    color: white !important;
+    box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+    transform: translateX(4px);
+}
+
+.dashboard-sidebar .nav-link.active {
+    background-color: var(--dash-primary);
+    font-weight: 600;
+}
+
+/* Dashboard Cards */
+.dash-card {
+    background: var(--dash-card-bg);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.dash-card .card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--dash-border);
+    padding: 1.5rem;
+    font-weight: 700;
+    color: var(--dash-text);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.875rem;
+}
+
+.dash-card .card-body {
+    padding: 2rem;
+}
+
+.dash-card .card-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dash-primary);
+    margin: 0;
+}
+
+/* Welcome Section */
+.welcome-banner {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border-radius: 16px;
+    color: white;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+}
+
+.welcome-banner h2 {
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-banner p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}

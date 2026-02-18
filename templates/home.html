@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+{% for post in featured_posts %}
+{% if forloop.first %}
+<section class="hero">
+  <div class="hero-bg"
+    style="background-image: url('{% if post.featured_image %}{{ post.featured_image.url }}{% else %}https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80{% endif %}')">
+  </div>
+  <div class="hero-content">
+    <span class="badge">Featured</span>
+    <h1 class="hero-title">{{ post.title }}</h1>
+    <p class="hero-desc">{{ post.short_description|truncatewords:25 }}</p>
+    <div class="hero-meta">
+      <span>{{ post.created_at|timesince }} ago</span>
+      <span>•</span>
+      <span>{{ post.author }}</span>
+    </div>
+    <a href="{% url 'blogs' post.slug %}" class="btn btn-primary btn-lg">
+      Read Article
+    </a>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+<!-- Featured Posts -->
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Featured Articles</h2>
+    <p class="section-subtitle">Handpicked stories for you</p>
+  </div>
+
+  <div class="posts-grid">
+    {% for post in featured_posts %}
+    {% if not forloop.first %}
+    <article class="post-card">
+      <div class="post-image">
+        <img
+          src="{% if post.featured_image %}{{ post.featured_image.url }}{% else %}https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&w=800&q=80{% endif %}"
+          alt="{{ post.title }}">
+      </div>
+      <div class="post-content">
+        <div class="post-meta">
+          <span>{{ post.created_at|timesince }} ago</span>
+          <span>•</span>
+          <span>{{ post.author }}</span>
+        </div>
+        <h3 class="post-title">
+          <a href="{% url 'blogs' post.slug %}">{{ post.title }}</a>
+        </h3>
+        <p class="post-excerpt">{{ post.short_description|truncatewords:18 }}</p>
+        <a href="{% url 'blogs' post.slug %}" class="read-more">
+          Read more →
+        </a>
+      </div>
+    </article>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Recent Posts -->
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Recent Posts</h2>
+    <p class="section-subtitle">Latest from our writers</p>
+  </div>
+
+  <div class="layout-sidebar">
+    <div class="content-area">
+      {% for post in posts %}
+      <article class="list-card">
+        <h3 class="list-title">
+          <a href="{% url 'blogs' post.slug %}">{{ post.title }}</a>
+        </h3>
+        <div class="list-meta">
+          <span>{{ post.created_at|timesince }} ago</span>
+          <span>•</span>
+          <span>{{ post.author }}</span>
+        </div>
+        <p class="list-excerpt">{{ post.short_description|truncatewords:35 }}</p>
+        <a href="{% url 'blogs' post.slug %}" class="list-link">Continue reading →</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <aside class="sidebar-area">
+      <div class="sidebar-box">
+        <h4 class="sidebar-title">About</h4>
+        <p class="sidebar-text">{{ about.about_description }}</p>
+      </div>
+
+      {% if social_links %}
+      <div class="sidebar-box">
+        <h4 class="sidebar-title">Follow Us</h4>
+        <div class="social-list">
+          {% for social in social_links %}
+          <a href="{{ social.link }}" target="_blank" class="social-item">
+            {{ social.platform }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% endblock %}
